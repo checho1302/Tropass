@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #111214;
+    color: #FFFFFF;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.022em;
+  }
+
+  select option {
+    background-color: #1A1C20;
+    color: #FFFFFF;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Troppa-inspired Carbon & Graphite surfaces */
+.surface-card {
+  background-color: #1A1C20;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.surface-elevated {
+  background-color: #24272D;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Dark graphite form controls */
+.tropass-input {
+  background-color: #141619;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #FFFFFF;
+}
+
+.tropass-input::placeholder {
+  color: #707580;
+}
+
+.tropass-input:focus {
+  outline: none;
+  border-color: #B8F22C;
+  box-shadow: 0 0 0 2px rgba(184, 242, 44, 0.18);
+}
+
+/* Natural physics-inspired motion (compositor-only: transform + opacity) */
+@keyframes tropassEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tropassSheet {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tropassFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-tropass-enter {
+  animation: tropassEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tropass-sheet {
+  animation: tropassSheet 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tropass-fade {
+  animation: tropassFade 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hide scrollbars on horizontal carousels without breaking scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

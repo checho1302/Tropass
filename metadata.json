@@ -1,0 +1,6 @@
+{
+  "name": "TroPass",
+  "description": "Aplicación móvil de pago electrónico de peajes, billetera digital, credencial virtual y gestión de TAG RFID en Colombia.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
